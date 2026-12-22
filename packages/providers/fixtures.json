@@ -1,0 +1,8 @@
+{
+ "steam":{"kind":"minutes","values":[6000,6120,6120,5900,6120]},
+ "psn":{"kind":"iso","values":["PT2H5M"]},
+ "nintendo":{"kind":"day","seconds":600},
+ "xbox":{"kind":"achievement","seconds":null},
+ "epic":{"kind":"baseline","seconds":36000},
+ "android":{"kind":"foreground","seconds":120}
+}

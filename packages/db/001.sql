@@ -1,0 +1,15 @@
+create table if not exists users(id uuid primary key default gen_random_uuid(), login text unique not null, password text not null, demo boolean not null);
+create table if not exists sessions(id uuid primary key default gen_random_uuid(), hash text unique, expires timestamptz not null);
+create table if not exists accounts(id uuid primary key default gen_random_uuid(), provider text unique, external_id text,last_success timestamptz);
+create table if not exists games(id uuid primary key default gen_random_uuid(), provider text not null references accounts(provider), external_id text not null,name text not null,lifetime bigint,high bigint,observed timestamptz, last_played timestamptz, unique(provider,external_id));
+create table if not exists snapshots(id uuid primary key default gen_random_uuid(),game uuid references games, captured timestamptz, lifetime bigint, recent bigint, review boolean, unique(game,captured));
+create table if not exists imports(id uuid primary key default gen_random_uuid(),payload jsonb,state text,created timestamptz default now());
+create table if not exists activities(id uuid primary key default gen_random_uuid(),game uuid references games,started timestamptz,ended timestamptz,seconds integer check(seconds>0),kind text,source text,batch uuid references imports,notes text,unique(game,started,ended,kind));
+create table if not exists achievements(id uuid primary key default gen_random_uuid(),game uuid references games,code text,name text,earned boolean,unlocked timestamptz,unique(game,code));
+create table if not exists sync_runs(id uuid primary key default gen_random_uuid(),created timestamptz default now(),status text,detail text);
+create index if not exists activity_game on activities(game,started);
+alter table games add column if not exists checked timestamptz;
+alter table sync_runs add column if not exists retry_at timestamptz;
+create table if not exists artwork(game uuid references games,kind text,content bytea not null,version uuid default gen_random_uuid(),primary key(game,kind));
+alter table games add column if not exists artwork_app text;
+create table if not exists profiles(provider text primary key, handle text, nickname text, avatar text, mode text, status text, refreshed timestamptz, pending boolean default false);

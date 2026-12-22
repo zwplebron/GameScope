@@ -1,0 +1,1 @@
+{"type":"module","private":true,"name":"gamescope-renderer","version":"1.0.0","dependencies":{"playwright-core":"1.66.1"}}

@@ -1,0 +1,6 @@
+*
+!apps/
+!packages/
+!docker/
+!package*.json
+**/dist

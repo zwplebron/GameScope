@@ -1,0 +1,12 @@
+services:
+  web:
+    ports:
+      - "${LAN_IP:?set LAN_IP}:${APP_PORT:-8787}:443"
+    secrets: [tls_cert, tls_key]
+    volumes:
+      - ./docker/lan.conf:/etc/nginx/conf.d/lan.conf:ro
+secrets:
+  tls_cert:
+    file: ./secrets/lan.crt
+  tls_key:
+    file: ./secrets/lan.key

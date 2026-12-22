@@ -1,0 +1,48 @@
+{
+  "name": "gamescope",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --import tsx --test tests/*.mjs tests/*.test.ts",
+    "integration": "node --import tsx tests/integration.ts",
+    "build": "vite build apps/web --config apps/web/vite.config.ts",
+    "typecheck": "tsc --noEmit",
+    "demo": "sh docker/setup.sh && node --import tsx apps/demo.ts",
+    "api": "node --import tsx apps/api/start.ts",
+    "worker": "node --import tsx apps/worker/start.ts"
+  },
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "dependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "argon2": "0.45.3",
+    "csv-parse": "7.0.3",
+    "drizzle-orm": "0.45.4",
+    "echarts": "6.1.0",
+    "fastify": "5.12.10",
+    "luxon": "3.7.2",
+    "pg": "8.23.1",
+    "psn-api": "2.18.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sharp": "0.35.6",
+    "tailwindcss": "4.3.5",
+    "tsx": "4.23.16",
+    "vite": "6.4.6",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/luxon": "3.7.6",
+    "@types/node": "22.20.8",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "embedded-postgres": "19.0.0-beta.20",
+    "playwright": "1.66.1",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  }
+}
